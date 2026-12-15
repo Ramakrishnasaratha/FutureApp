@@ -6,6 +6,7 @@ import { authApi } from "../services/api";
 export default function DashboardPage({ user, onLogout }) {
   const navigate = useNavigate();
   const [loggingOut, setLoggingOut] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const username = user?.username || "User";
   const initial = username.charAt(0).toUpperCase() || "U";
@@ -47,7 +48,7 @@ export default function DashboardPage({ user, onLogout }) {
 
             <button
               type="button"
-              className="btn btn-outline"
+              className="btn btn-outline desktop-logout"
               onClick={handleLogout}
               disabled={loggingOut}
             >
@@ -66,8 +67,85 @@ export default function DashboardPage({ user, onLogout }) {
               </svg>
               <span>{loggingOut ? "Signing out..." : "Logout"}</span>
             </button>
+
+            <button
+              type="button"
+              className="hamburger-btn"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav-drawer"
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            >
+              {menuOpen ? (
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              ) : (
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="3" y1="6" x2="21" y2="6" />
+                  <line x1="3" y1="12" x2="21" y2="12" />
+                  <line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+              )}
+            </button>
           </div>
         </div>
+
+        {menuOpen && (
+          <nav
+            id="mobile-nav-drawer"
+            className="mobile-drawer"
+            aria-label="Mobile account navigation"
+          >
+            <div className="mobile-drawer-user">
+              <span className="user-avatar" aria-hidden="true">
+                {initial}
+              </span>
+              <div className="mobile-drawer-meta">
+                <span className="user-name">{username}</span>
+                <span className="mobile-drawer-sub">{persistenceLabel}</span>
+              </div>
+            </div>
+            <button
+              type="button"
+              className="btn btn-outline mobile-logout-btn"
+              onClick={handleLogout}
+              disabled={loggingOut}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+              <span>{loggingOut ? "Signing out..." : "Logout"}</span>
+            </button>
+          </nav>
+        )}
       </header>
 
       <main className="dashboard-main">
