@@ -1,0 +1,13 @@
+{
+  "name": "futureapp",
+  "private": true,
+  "version": "1.0.0",
+  "description": "FutureApp Full-Stack Authentication System (React + Vite + Express + MongoDB Atlas)",
+  "scripts": {
+    "dev": "concurrently --names \"FRONTEND,BACKEND\" --prefix-colors \"cyan,magenta\" \"npm run dev --prefix frontend\" \"npm run dev --prefix backend\"",
+    "install:all": "npm install && npm install --prefix frontend && npm install --prefix backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
