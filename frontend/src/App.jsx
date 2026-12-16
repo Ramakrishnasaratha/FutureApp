@@ -3,6 +3,9 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import ProtectedRoute from "./components/ProtectedRoute";
 import LoginPage from "./pages/LoginPage";
 import SignUpPage from "./pages/SignUpPage";
+import HomePage from "./pages/HomePage";
+import AboutPage from "./pages/AboutPage";
+import GalleryPage from "./pages/GalleryPage";
 import DashboardPage from "./pages/DashboardPage";
 import { authApi } from "./services/api";
 
@@ -35,6 +38,8 @@ export default function App() {
     };
   }, []);
 
+  const handleLogout = () => setUser(null);
+
   return (
     <Routes>
       <Route
@@ -48,7 +53,7 @@ export default function App() {
               <p>Loading FutureApp...</p>
             </div>
           ) : user ? (
-            <Navigate to="/dashboard" replace />
+            <Navigate to="/home" replace />
           ) : (
             <Navigate to="/login" replace />
           )
@@ -59,7 +64,7 @@ export default function App() {
         path="/login"
         element={
           user && !checkingAuth ? (
-            <Navigate to="/dashboard" replace />
+            <Navigate to="/home" replace />
           ) : (
             <LoginPage onLoginSuccess={(loggedInUser) => setUser(loggedInUser)} />
           )
@@ -69,7 +74,34 @@ export default function App() {
       <Route
         path="/signup"
         element={
-          user && !checkingAuth ? <Navigate to="/dashboard" replace /> : <SignUpPage />
+          user && !checkingAuth ? <Navigate to="/home" replace /> : <SignUpPage />
+        }
+      />
+
+      <Route
+        path="/home"
+        element={
+          <ProtectedRoute user={user} checkingAuth={checkingAuth}>
+            <HomePage user={user} onLogout={handleLogout} />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/about"
+        element={
+          <ProtectedRoute user={user} checkingAuth={checkingAuth}>
+            <AboutPage user={user} onLogout={handleLogout} />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/gallery"
+        element={
+          <ProtectedRoute user={user} checkingAuth={checkingAuth}>
+            <GalleryPage user={user} onLogout={handleLogout} />
+          </ProtectedRoute>
         }
       />
 
@@ -77,7 +109,7 @@ export default function App() {
         path="/dashboard"
         element={
           <ProtectedRoute user={user} checkingAuth={checkingAuth}>
-            <DashboardPage user={user} onLogout={() => setUser(null)} />
+            <DashboardPage user={user} onLogout={handleLogout} />
           </ProtectedRoute>
         }
       />

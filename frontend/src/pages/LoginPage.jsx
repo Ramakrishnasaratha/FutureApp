@@ -39,7 +39,7 @@ export default function LoginPage({ onLoginSuccess }) {
         ...data.user,
         rememberMe: Boolean(data.rememberMe),
       });
-      navigate("/dashboard", { replace: true });
+      navigate("/home", { replace: true });
     } catch (error) {
       setAlert({
         type: "error",
